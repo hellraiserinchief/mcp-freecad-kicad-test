@@ -1,0 +1,17 @@
+# External MCP server clones — reproduced via scripts/setup-servers.sh (pinned SHAs)
+/servers/
+
+# Python envs / caches
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Build / manufacturing outputs
+*.gcode
+artifacts/**/*.stl
+artifacts/**/*.step
+artifacts/**/*.3mf
+
+# OS
+.DS_Store
