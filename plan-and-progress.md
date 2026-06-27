@@ -20,9 +20,10 @@ Legend: ✅ done · 🟡 in progress · ⬜ todo · ⏸️ blocked (needs user/G
 - ✅ `claude mcp add freecad` → **✔ Connected**
 - ✅ FreeCAD restarted → RPC Server running (127.0.0.1:9875)
 - ✅ Smoke test PASSED: ping → create doc → box → `execute_code` → `get_view` screenshot (`artifacts/smoke_box.png`) via `scripts/freecad_smoke_test.py`
-- ⬜ Artifact: parametric **N20 motor mount bracket** → export STL
+- ✅ Artifact: parametric **N20 motor mount bracket** (`freecad/n20_bracket.py`, driver `scripts/build_n20_bracket.py`) — L-bracket, shaft hole + 2× M1.6 motor holes + 2× M3 chassis holes. Render `artifacts/n20_bracket.png`.
+- ✅ Export + validate STL: 22×18×20 mm, watertight/manifold, 888 tris (`artifacts/n20_bracket.stl`)
 - ⬜ (opt) MPU-6050 GY-521 tray
-- ⬜ Manufacturing: slice STL in SuperSlicer → printable G-code
+- 🟡 Manufacturing: STL validated printable; slice in SuperSlicer GUI (headless CLI needs a printer profile)
 
 ## Phase 2 — KiCad MCP validation (lamaalrajih/kicad-mcp)
 - ✅ Clone server (pinned `98c9ea4`)
