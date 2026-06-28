@@ -30,6 +30,8 @@ CHOLE_Y = BD - 5.0  # chassis hole position along base (Y)
 GT = 3.0            # gusset thickness (X) at each side edge
 GH = 14.0           # gusset height up the face plate (Z)
 GL = 12.0           # gusset length along the base (Y)
+FILLET_R = 2.5      # inner-corner fillet radius — relieves bending stress at the
+                    # face-plate↔base junction (the central edge between gussets)
 
 OUT_STL = "/home/kaustubh/code/mcp-freecad-kicad-test/artifacts/n20_bracket.stl"
 DOC = "n20_bracket"
@@ -58,6 +60,26 @@ def build():
 
     for x0 in (-FPW / 2, FPW / 2 - GT):
         bracket = bracket.fuse(gusset(x0))
+
+    # Fillet the inner reentrant corner (face plate <-> base junction) to relieve
+    # the main bending-stress concentration. Round only the central inner edge that
+    # is exposed between the two gussets: a straight X-parallel edge at (Y=T, Z=T).
+    inner = []
+    for e in bracket.Edges:
+        if len(e.Vertexes) != 2:
+            continue
+        p0, p1 = e.Vertexes[0].Point, e.Vertexes[1].Point
+        d = p1 - p0
+        chord = d.Length                          # (Vector.normalize() mutates in place — avoid it)
+        if chord < 1e-6 or abs(abs((d / chord).x) - 1.0) > 1e-3:
+            continue                              # keep only X-parallel edges
+        if abs(e.Length - chord) > 1e-6:
+            continue                              # straight lines only (skip hole-rim arcs)
+        mid = (p0 + p1) * 0.5
+        if abs(mid.y - T) < 1e-3 and abs(mid.z - T) < 1e-3:
+            inner.append(e)
+    if inner:
+        bracket = bracket.makeFillet(FILLET_R, inner)
 
     # Shaft clearance hole through the face plate (axis +Y)
     bracket = bracket.cut(
