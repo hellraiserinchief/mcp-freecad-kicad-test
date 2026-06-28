@@ -20,8 +20,10 @@ Legend: ✅ done · 🟡 in progress · ⬜ todo · ⏸️ blocked (needs user/G
 - ✅ `claude mcp add freecad` → **✔ Connected**
 - ✅ FreeCAD restarted → RPC Server running (127.0.0.1:9875)
 - ✅ Smoke test PASSED: ping → create doc → box → `execute_code` → `get_view` screenshot (`artifacts/smoke_box.png`) via `scripts/freecad_smoke_test.py`
+- ✅ **MCP-tool path validated** (after Claude session restart): `mcp__freecad__execute_code` + `mcp__freecad__get_view` drive FreeCAD conversationally
 - ✅ Artifact: parametric **N20 motor mount bracket** (`freecad/n20_bracket.py`, driver `scripts/build_n20_bracket.py`) — L-bracket, shaft hole + 2× M1.6 motor holes + 2× M3 chassis holes. Render `artifacts/n20_bracket.png`.
-- ✅ Export + validate STL: 22×18×20 mm, watertight/manifold, 888 tris (`artifacts/n20_bracket.stl`)
+- ✅ Export + validate STL: 22×18×20 mm, watertight/manifold (`artifacts/n20_bracket.stl`)
+- ✅ Iterated via MCP: added **corner gussets** (vol 2124.8 → 2421.8 mm³); verified in Right view
 - ⬜ (opt) MPU-6050 GY-521 tray
 - 🟡 Manufacturing: STL validated printable; slice in SuperSlicer GUI (headless CLI needs a printer profile)
 

@@ -27,6 +27,9 @@ MHOLE_DX = 10.0     # N20 mounting hole spacing, center-to-center (X)
 CHOLE_D = 3.4       # chassis mounting hole dia (M3)
 CHOLE_DX = 14.0     # chassis hole spacing (X)
 CHOLE_Y = BD - 5.0  # chassis hole position along base (Y)
+GT = 3.0            # gusset thickness (X) at each side edge
+GH = 14.0           # gusset height up the face plate (Z)
+GL = 12.0           # gusset length along the base (Y)
 
 OUT_STL = "/home/kaustubh/code/mcp-freecad-kicad-test/artifacts/n20_bracket.stl"
 DOC = "n20_bracket"
@@ -42,6 +45,19 @@ def build():
     face = Part.makeBox(FPW, T, FPH, App.Vector(-FPW / 2, 0, 0))
     base = Part.makeBox(FPW, BD, T, App.Vector(-FPW / 2, 0, 0))
     bracket = face.fuse(base)
+
+    # Corner gussets: right-triangle prisms in the inner L-corner at each side edge.
+    # Triangle (in Y-Z) from the inner corner up the plate back (Y=T) and out along
+    # the base top (Z=T); extruded GT in X. Placed flush with the side faces, clear
+    # of the central holes.
+    def gusset(x0):
+        tri = Part.makePolygon([
+            App.Vector(x0, T, T), App.Vector(x0, T, GH),
+            App.Vector(x0, GL, T), App.Vector(x0, T, T)])
+        return Part.Face(tri).extrude(App.Vector(GT, 0, 0))
+
+    for x0 in (-FPW / 2, FPW / 2 - GT):
+        bracket = bracket.fuse(gusset(x0))
 
     # Shaft clearance hole through the face plate (axis +Y)
     bracket = bracket.cut(
